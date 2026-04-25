@@ -2,8 +2,6 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/componets/layout/Navbar';
 import Footer from '@/componets/layout/Footer';
-import HeroBanner from '@/componets/layout/HeroBanner';
-import Products from '@/componets/layout/Products';
 
 
 
@@ -30,10 +28,6 @@ export default function RootLayout({ children }) {
         <nav className="py-3 backdrop-blur border-b border-gray-200 sticky top-0 z-50 shadow-md">
           <Navbar></Navbar>
         </nav>
-        <HeroBanner></HeroBanner>
-        <section className="w-11/12 mx-auto">
-          <Products></Products>
-        </section>
         <main className="md:w-11/12 mx-auto">{children}</main>
         <footer className="md:w-11/12 mx-auto">
           <Footer></Footer>

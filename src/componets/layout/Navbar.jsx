@@ -14,7 +14,7 @@ const Navbar = () => {
         <Navlink href={'/about'}>About</Navlink>
       </li>
       <li>
-        <Navlink href={'/product'}>Product</Navlink>
+        <Navlink href={'/products'}>Product</Navlink>
       </li>
     </>
   );

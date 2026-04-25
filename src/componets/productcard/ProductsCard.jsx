@@ -2,12 +2,13 @@
 import Image from 'next/image';
 import React from 'react';
 import { Heart } from 'lucide-react';
+import Link from 'next/link';
 
 const ProductsCard = ({ product }) => {
   const { title, image, review, price, sold } = product || {};
 
   return (
-    <div className="group relative rounded-2xl overflow-hidden border border-green-100 p-5 shadow-sm hover:shadow-2xl transition duration-300 bg-white">
+    <div className=" container mx-auto group relative rounded-2xl overflow-hidden border border-green-100 p-5 shadow-sm hover:shadow-2xl transition duration-300 bg-white">
       {/* Image Section */}
       <div className="relative overflow-hidden">
         <Image
@@ -48,9 +49,11 @@ const ProductsCard = ({ product }) => {
         <div className="flex items-center justify-between pt-2">
           <span className="text-xl font-bold text-gray-900">${price}</span>
 
-          <button className="px-4 py-2 text-sm text-white rounded-full bg-linear-to-r from-green-500 to-emerald-600 hover:opacity-90 transition">
-            Add to Cart
-          </button>
+          <Link href={`/products/${product?._id}`}>
+            <button className="px-4 py-2 text-sm text-white rounded-full bg-linear-to-r from-green-500 to-emerald-600 hover:opacity-90 transition">
+              View Details
+            </button>
+          </Link>
         </div>
       </div>
     </div>
