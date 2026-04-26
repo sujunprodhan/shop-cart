@@ -19,14 +19,14 @@ export default function Home() {
       <section className="w-full mt-4">
         <ShopCategories />
       </section>
-
+<section className="w-11/12 md:max-w-7xl mx-auto mt-4 mb-20">
+        <Products></Products>
+      </section>
       <section className="w-full mt-4">
         <PromoBanner />
       </section>
       
-      <section className="w-11/12 md:max-w-7xl mx-auto mt-4 mb-20">
-        <Products></Products>
-      </section>
+      
 
       <section className="w-full mt-auto">
         <Newsletter />
