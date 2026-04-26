@@ -1,57 +1,86 @@
 'use client';
 import Image from 'next/image';
 import React from 'react';
-import { Heart } from 'lucide-react';
+import { Heart, Star, ShoppingBag, Eye } from 'lucide-react';
 import Link from 'next/link';
 
 const ProductsCard = ({ product }) => {
   const { title, image, review, price, sold } = product || {};
 
   return (
-    <div className=" container mx-auto group relative rounded-2xl overflow-hidden border border-green-100 p-5 shadow-sm hover:shadow-2xl transition duration-300 bg-white">
+    <div className="group relative rounded-2xl overflow-hidden bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
       {/* Image Section */}
-      <div className="relative overflow-hidden">
+      <div className="relative w-full h-64 bg-gray-50/50 flex items-center justify-center p-6 overflow-hidden">
         <Image
           src={image}
-          alt="product image"
+          alt={title || "Product Image"}
           width={500}
           height={500}
-          className="w-full h-60 object-cover group-hover:scale-110 transition duration-500"
+          className="w-full h-full object-contain mix-blend-multiply group-hover:scale-110 transition-transform duration-700 ease-in-out"
         />
 
         {/* Wishlist Icon */}
-        <button className="absolute top-3 right-3 bg-white/70 backdrop-blur-md p-2 rounded-full shadow hover:bg-white transition">
-          <Heart size={18} className="text-gray-700 hover:text-red-500" />
+        <button className="absolute top-4 right-4 bg-white p-2.5 rounded-full shadow-sm opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 hover:bg-green-50 hover:text-green-600 transition-all duration-300 z-10 text-gray-400">
+          <Heart size={18} className="transition-colors" />
         </button>
 
         {/* Badge */}
-        <span className="absolute top-3 left-3 bg-black/80 text-white text-xs px-3 py-1 rounded-full backdrop-blur">
-          {sold > 100 ? 'Best Seller' : 'New'}
-        </span>
+        <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
+          {sold > 100 && (
+            <span className="bg-red-500/10 text-red-600 border border-red-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+              Hot
+            </span>
+          )}
+          {sold < 20 && (
+            <span className="bg-green-500/10 text-green-600 border border-green-500/20 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider backdrop-blur-sm">
+              New
+            </span>
+          )}
+        </div>
 
         {/* Quick View Overlay */}
-        <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-          <button className="bg-white text-black px-5 py-2 rounded-full font-medium hover:scale-105 transition">
-            Quick View
-          </button>
+        <div className="absolute inset-x-0 bottom-0 p-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 z-10">
+          <Link href={`/products/${product?._id}`}>
+            <button className="w-full bg-white/90 backdrop-blur text-green-700 flex items-center justify-center gap-2 py-3 rounded-xl font-semibold hover:bg-green-600 hover:text-white transition-colors shadow-lg border border-green-100">
+              <Eye size={18} />
+              Quick View
+            </button>
+          </Link>
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-4 space-y-2">
+      {/* Content Section */}
+      <div className="p-6 flex flex-col flex-grow">
+        {/* Rating and Sold */}
+        <div className="flex items-center justify-between mb-3">
+          <div className="flex items-center gap-1.5 bg-yellow-50 px-2 py-1 rounded-md">
+            <Star className="w-3.5 h-3.5 text-yellow-500 fill-yellow-500" />
+            <span className="text-xs font-bold text-yellow-700">{review || '0.0'}</span>
+          </div>
+          <span className="text-xs font-medium text-gray-400">
+            {sold || 0} Sold
+          </span>
+        </div>
+
         {/* Title */}
-        <h2 className="text-lg font-semibold text-gray-800 line-clamp-1">{title}</h2>
+        <Link href={`/products/${product?._id}`} className="block group/title mb-auto">
+          <h2 className="text-lg font-bold text-gray-900 line-clamp-2 leading-snug group-hover/title:text-green-600 transition-colors">
+            {title}
+          </h2>
+        </Link>
 
-        {/* Review */}
-        <p className="text-sm text-gray-500">⭐ {review || 0} Reviews</p>
-
-        {/* Price + Gradient Button */}
-        <div className="flex items-center justify-between pt-2">
-          <span className="text-xl font-bold text-gray-900">${price}</span>
+        {/* Price & Action */}
+        <div className="flex items-end justify-between mt-4 pt-4 border-t border-gray-50">
+          <div>
+            <p className="text-xs text-gray-400 font-medium mb-1">Price</p>
+            <span className="text-2xl font-extrabold text-green-600 tracking-tight">
+              ${Number(price).toFixed(2)}
+            </span>
+          </div>
 
           <Link href={`/products/${product?._id}`}>
-            <button className="px-4 py-2 text-sm text-white rounded-full bg-linear-to-r from-green-500 to-emerald-600 hover:opacity-90 transition">
-              View Details
+            <button className="bg-green-600 text-white p-3 rounded-xl hover:bg-green-700 transition-colors shadow-md hover:shadow-green-600/30 group/btn">
+              <ShoppingBag size={20} className="group-hover/btn:scale-110 transition-transform" />
             </button>
           </Link>
         </div>

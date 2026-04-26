@@ -25,11 +25,9 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col ">
-        <nav className="py-3 backdrop-blur border-b border-gray-200 sticky top-0 z-50 shadow-md">
-          <Navbar></Navbar>
-        </nav>
-        <main className="md:w-11/12 mx-auto">{children}</main>
-        <footer className="md:w-11/12 mx-auto">
+        <Navbar />
+        <main className="w-full">{children}</main>
+        <footer className="w-full mt-auto">
           <Footer></Footer>
         </footer>
       </body>
