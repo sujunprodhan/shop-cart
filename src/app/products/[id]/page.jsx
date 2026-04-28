@@ -1,6 +1,7 @@
-import { getSingleProduct } from '@/actions/server/products';
+import { getSingleProduct, getRelatedProducts } from '@/actions/server/products';
 import AddToCartModal from '@/componets/addtocart/AddToCartModal';
 import ProductTabs from '@/componets/producttab/ProductTabs';
+import RelatedProducts from '@/componets/productcard/RelatedProducts';
 import { Star, ShoppingCart, CreditCard, ShieldCheck, Truck, ArrowLeft } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,7 +9,10 @@ import Link from 'next/link';
 
 const ProductDetails = async ({ params }) => {
   const { id } = await params;
-  const product = await getSingleProduct(id);
+  const [product, relatedProducts] = await Promise.all([
+    getSingleProduct(id),
+    getRelatedProducts(id, 8),
+  ]);
 
   const { image, title, price, discount, description, reviews, sold, ratings } = product;
 
@@ -117,6 +121,9 @@ const ProductDetails = async ({ params }) => {
       <div className="max-w-7xl mx-auto mt-10">
         <ProductTabs productId={id} description={description} reviews={reviews || []} />
       </div>
+
+      {/* Related Products */}
+      <RelatedProducts products={relatedProducts} />
     </div>
   );
 };

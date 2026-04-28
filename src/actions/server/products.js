@@ -13,3 +13,11 @@ export const getSingleProduct = async (id) => {
   const product = await dbConnect(collections.PRODUCTS).findOne(query);
   return product || {};
 };
+
+export const getRelatedProducts = async (currentId, limit = 8) => {
+  const products = await dbConnect(collections.PRODUCTS)
+    .find({ _id: { $ne: new ObjectId(currentId) } })
+    .limit(limit)
+    .toArray();
+  return products;
+};
