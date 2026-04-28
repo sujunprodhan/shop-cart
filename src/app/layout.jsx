@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Navbar from '@/componets/layout/Navbar';
 import Footer from '@/componets/layout/Footer';
+import NextAuthProvider from '@/provider/NextAuthProvider';
 
 
 
@@ -25,11 +26,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col ">
-        <Navbar />
-        <main className="w-full">{children}</main>
-        <footer className="w-full mt-auto">
-          <Footer></Footer>
-        </footer>
+        <NextAuthProvider>
+          <Navbar />
+          <main className="w-full">{children}</main>
+          <footer className="w-full mt-auto">
+            <Footer></Footer>
+          </footer>
+        </NextAuthProvider>
       </body>
     </html>
   );
