@@ -3,8 +3,12 @@ import Image from 'next/image';
 import React from 'react';
 import { Heart, Star, ShoppingBag, Eye } from 'lucide-react';
 import Link from 'next/link';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
 
 const ProductsCard = ({ product }) => {
+  const { status } = useSession();
+  const router = useRouter();
   const { title, image, review, price, sold } = product || {};
 
   return (
@@ -78,11 +82,18 @@ const ProductsCard = ({ product }) => {
             </span>
           </div>
 
-          <Link href={`/products/${product?._id}`}>
-            <button className="bg-green-600 text-white p-3 rounded-xl hover:bg-green-700 transition-colors shadow-md hover:shadow-green-600/30 group/btn">
-              <ShoppingBag size={20} className="group-hover/btn:scale-110 transition-transform" />
-            </button>
-          </Link>
+          <button 
+            onClick={() => {
+              if (status === 'unauthenticated') {
+                router.push('/login');
+              } else {
+                router.push(`/products/${product?._id}`);
+              }
+            }}
+            className="bg-green-600 text-white p-3 rounded-xl hover:bg-green-700 transition-colors shadow-md hover:shadow-green-600/30 group/btn"
+          >
+            <ShoppingBag size={20} className="group-hover/btn:scale-110 transition-transform" />
+          </button>
         </div>
       </div>
     </div>

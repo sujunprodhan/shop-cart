@@ -1,62 +1,80 @@
 'use client';
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { User, Mail, Lock, Eye, EyeOff, ImagePlus, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { postUser } from '@/actions/server/auth';
 import { signIn } from 'next-auth/react';
+import { toast } from 'react-hot-toast';
 
 const RegisterFrom = () => {
+  const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [imagePreview, setImagePreview] = useState(null);
+    const [loading, setLoading] = useState(false);
 
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
-    setValue,
     watch,
   } = useForm();
+
+
+const onSubmit = async (data) => {
+
+  
+  setLoading(true);
+
+  try {
+    const fromData = new FormData();
+
+    fromData.append('name', data.name);
+    fromData.append('email', data.email);
+    fromData.append('password', data.password);
+
+    console.log(data.image, "data image check");
+    
+    if (data.image && data.image.length > 0) {
+      fromData.append('image', data.image[0]);
+      console.log('Image file:', data.image[0]);
+    }
+
+    console.log(fromData, 'Fromdate from');
+    
+    const result = await postUser(fromData);
+    console.log('REGISTER RESULT:', result);
+
+    if (!result.success) {
+      throw new Error(result.message || 'Failed to register user');
+    }
+
+    alert(result.message || 'User registered successfully');
+
+    await signIn('credentials', {
+      email: data.email,
+      password: data.password,
+      redirect: false,
+    });
+
+    toast.success('Account created and logged in successfully!');
+    router.push('/');
+  } catch (error) {
+    toast.error(error.message || 'An error occurred during registration');
+  } finally {
+    setLoading(false);
+  }
+};
 
   const handleImageChange = (e) => {
     const file = e.target.files?.[0];
     if (file) {
-      setValue('image', file);
-      const reader = new FileReader();
-      reader.onloadend = () => setImagePreview(reader.result);
-      reader.readAsDataURL(file);
+      setImagePreview(URL.createObjectURL(file));
     }
   };
-
-  const onSubmit = async (data) => {
-    try {
-      const formData = new FormData();
-      formData.append('name', data.name);
-      formData.append('email', data.email);
-      formData.append('password', data.password);
-      if (data.image?.[0]) {
-        formData.append('image', data.image[0]);
-      }
-      const result = await postUser(formData);
-      if (!result.success) {
-        return new Error(result.message);
-      }
-      alert(result.message);
-
-      //Login Here
-
-      await signIn('credentials', {
-        email: data.email,
-        password: data.password,
-        callbackUrl: '/',
-      });
-    } catch (error) {
-      alert(error.message || 'Something went wrong');
-    }finally{
-
-    }
-  };
+    
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4 py-16">
@@ -140,10 +158,11 @@ const RegisterFrom = () => {
                   <ImagePlus className="w-3 h-3" />
                 </div>
                 <input
+                  {...register('image')}
                   id="image-upload"
                   type="file"
                   accept="image/*"
-                  onChange={handleImageChange}
+                  // onChange={handleImageChange}
                   className="hidden"
                 />
               </label>
@@ -268,7 +287,7 @@ const RegisterFrom = () => {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 hover:shadow-green-500/30 transition-all transform active:scale-[0.98] group disabled:opacity-60 disabled:cursor-not-allowed"
+              className="w-full bg-linear-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-4 rounded-xl font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-green-500/20 hover:shadow-green-500/30 transition-all transform active:scale-[0.98] group disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isSubmitting ? 'Creating Account...' : 'Create Account'}
               {!isSubmitting && (

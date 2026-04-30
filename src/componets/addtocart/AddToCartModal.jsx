@@ -3,10 +3,15 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { X } from 'lucide-react';
+import { useSession } from 'next-auth/react';
+import { useRouter } from 'next/navigation';
+import { useCart } from '@/provider/CartProvider';
+import { toast } from 'react-hot-toast';
 
 const AddToCartModal = ({ product }) => {
-  console.log(product);
-  
+  const { status } = useSession();
+  const router = useRouter();
+  const { addToCart } = useCart();
   const [open, setOpen] = useState(false);
   const [qty, setQty] = useState(1);
 
@@ -22,8 +27,14 @@ const AddToCartModal = ({ product }) => {
     <>
       {/* Add to Cart Button */}
       <button
-        onClick={() => setOpen(true)}
-        className="flex-1 bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg"
+        onClick={() => {
+          if (status === 'unauthenticated') {
+            router.push('/login');
+          } else {
+            setOpen(true);
+          }
+        }}
+        className="flex-1 bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all active:scale-95"
       >
         🛒 Add to Cart
       </button>
@@ -80,10 +91,11 @@ const AddToCartModal = ({ product }) => {
             {/* CONFIRM */}
             <button
               onClick={() => {
-                alert(`Added ${qty} item(s) to cart`);
+                addToCart(product, qty);
+                toast.success(`${qty} item(s) added to cart`);
                 setOpen(false);
               }}
-              className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold"
+              className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl font-bold transition-all active:scale-95 shadow-lg shadow-green-500/20"
             >
               Confirm Order
             </button>

@@ -92,7 +92,7 @@ const ProductDetails = async ({ params }) => {
 
               {/* Action Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 mb-10">
-                <AddToCartModal product={{ image, title, price }} />
+                <AddToCartModal product={{ _id: id, image, title, price }} />
                 <button className="flex-1 bg-white hover:bg-gray-50 text-black border border-green-600 px-8 py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 transition-all transform active:scale-95">
                   <CreditCard className="w-5 h-5" />
                   Buy Now

@@ -30,13 +30,24 @@ export const authOptions = {
           id: user._id.toString(),
           name: user.name,
           email: user.email,
-          image: user.image,
         };
       },
     }),
   ],
   pages: {
     signIn: '/login',
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+  session: {
+    strategy: 'jwt',
+  },
+  callbacks: {
+    async jwt({ token, user }) {
+      return token;
+    },
+    async session({ session, token }) {
+      return session;
+    },
   },
 };
 

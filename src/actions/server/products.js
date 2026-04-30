@@ -5,13 +5,13 @@ import { ObjectId } from 'mongodb';
 
 export const getProducts = async () => {
   const products = await dbConnect(collections.PRODUCTS).find({}).toArray();
-  return products;
+  return JSON.parse(JSON.stringify(products));
 };
 
 export const getSingleProduct = async (id) => {
   const query = { _id: new ObjectId(id) };
   const product = await dbConnect(collections.PRODUCTS).findOne(query);
-  return product || {};
+  return JSON.parse(JSON.stringify(product || {}));
 };
 
 export const getRelatedProducts = async (currentId, limit = 8) => {
@@ -19,5 +19,5 @@ export const getRelatedProducts = async (currentId, limit = 8) => {
     .find({ _id: { $ne: new ObjectId(currentId) } })
     .limit(limit)
     .toArray();
-  return products;
+  return JSON.parse(JSON.stringify(products));
 };

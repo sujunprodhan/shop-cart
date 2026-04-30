@@ -3,6 +3,8 @@ import './globals.css';
 import Navbar from '@/componets/layout/Navbar';
 import Footer from '@/componets/layout/Footer';
 import NextAuthProvider from '@/provider/NextAuthProvider';
+import { Toaster } from 'react-hot-toast';
+import { CartProvider } from '@/provider/CartProvider';
 
 
 
@@ -27,11 +29,14 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col ">
         <NextAuthProvider>
-          <Navbar />
-          <main className="w-full">{children}</main>
-          <footer className="w-full mt-auto">
-            <Footer></Footer>
-          </footer>
+          <CartProvider>
+            <Toaster position="top-center" reverseOrder={false} />
+            <Navbar />
+            <main className="w-full">{children}</main>
+            <footer className="w-full mt-auto">
+              <Footer></Footer>
+            </footer>
+          </CartProvider>
         </NextAuthProvider>
       </body>
     </html>

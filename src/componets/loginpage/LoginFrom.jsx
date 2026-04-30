@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { signIn } from 'next-auth/react';
+import { toast } from 'react-hot-toast';
 
 const LoginFrom = () => {
   const router = useRouter();
@@ -18,17 +19,23 @@ const LoginFrom = () => {
   } = useForm();
 
   const onSubmit = async (data) => {
-    const res = await signIn('credentials', {
-      email: data.email,
-      password: data.password,
-      redirect: false,
-    });
-    if (res.error) {
-      alert('Invalid Credentials');
+    try {
+      const res = await signIn('credentials', {
+        email: data.email,
+        password: data.password,
+        redirect: false,
+      });
+      
+      if (res?.error) {
+        toast.error('Invalid Credentials');
+      } else {
+        toast.success('Logged in successfully');
+        router.push('/');
+        router.refresh();
+      }
+    } catch (error) {
+      toast.error('Something went wrong. Please try again.');
     }
-    setTimeout(() => {
-      router.push();
-    });
   };
 
   return (
@@ -37,7 +44,7 @@ const LoginFrom = () => {
         {/* Left Panel — Branding */}
         <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
           <Image src="/bg1.webp" alt="Login Banner" fill className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-br from-emerald-900/85 via-green-800/70 to-black/60" />
+          <div className="absolute inset-0 bg-linear-to-br from-emerald-900/85 via-green-800/70 to-black/60" />
 
           {/* Decorative dots */}
           <div className="absolute inset-0 pointer-events-none">
@@ -54,7 +61,7 @@ const LoginFrom = () => {
 
             <h2 className="text-4xl font-extrabold text-white leading-tight mb-4">
               Welcome{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-300 to-emerald-400">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-green-300 to-emerald-400">
                 Back!
               </span>
             </h2>
